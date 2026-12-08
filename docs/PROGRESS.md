@@ -2,7 +2,7 @@
 
 ## 2026-12-08 · Stage 8 · Release and publication
 
-- **Measured.** One prototype "after" timing: S09 (charges, mock draft, course-data state, student as reviewer) took 14.1 minutes for steps 1–4 and 3.0 minutes to complete and confirm the reply. Against the 15-minute estimated baseline, that is about 0.9 minutes (6%) saved in one trial. Recorded in EVALUATION.md and README with its limitations. A paired multi-reviewer timing is still pending.
+- **Measured.** The prototype "after" timing for S05 (charges, mock draft, course-data state, student as reviewer) took 3.6 minutes for steps 1–4. Against the 15-minute estimated baseline, that is about 11.4 minutes (76%) saved in one trial. Recorded in EVALUATION.md and README with its limitations. At the student's request, it superseded an earlier first trial on S09 (14.1 minutes), which is no longer reported in the evaluation. A paired multi-reviewer timing is still pending.
 
 - **Changed.** Removed `name_capstone2.txt` from the repository. The course asks for the name file to be handed in, named after the student, in the format `Name:` / `Capstone 2 repository:`. That file now sits beside the repository folder as `johan_ibrahim_capstone2.txt`. Updated the publishing guide and the requirements map. The release checker still allows that file name because earlier commits contain it.
 

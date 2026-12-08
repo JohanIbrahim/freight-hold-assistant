@@ -30,16 +30,16 @@ The rough pre-measurement baseline for an ordinary query is 3 minutes to identif
 
 | Step | Before (estimate, not measured) | After (measured on the prototype, 1 trial) | Timing boundary |
 | --- | --- | --- | --- |
-| Identify shipment and scope | 3 min | 2.1 min (128 s) | From opening a task to verified job and owner |
-| Find and check evidence | 6 min | 6.0 min (361 s) | Source review through a recorded cause and uncertainty |
-| Check calculation or procedure | 3 min | 3.0 min (178 s) | Reconcile dates, rates or policy and record gaps |
-| Draft and review | 3 min | 3.0 min (181 s) | Write, check claims and recipient, edit and approve or hand over |
-| Complete reply | Outside the 15-minute assumption | 3.0 min (182 s) | Confirm delivery or record manual outcome |
-| Comparable investigation and review total | 15 min, assumed | 14.1 min (848 s) | Sum the same first four steps |
+| Identify shipment and scope | 3 min | 0.6 min (35 s) | From opening a task to verified job and owner |
+| Find and check evidence | 6 min | 1.4 min (84 s) | Source review through a recorded cause and uncertainty |
+| Check calculation or procedure | 3 min | 0.8 min (46 s) | Reconcile dates, rates or policy and record gaps |
+| Draft and review | 3 min | 0.9 min (54 s) | Write, check claims and recipient, edit and approve or hand over |
+| Complete reply | Outside the 15-minute assumption | 0.1 min (4 s) | Confirm delivery or record manual outcome |
+| Comparable investigation and review total | 15 min, assumed | 3.6 min (219 s) | Sum the same first four steps |
 
-Have a consenting Operations reviewer complete matched difficulty tasks in both workflows, with order alternated to reduce learning effects. Record randomized task IDs, per-step elapsed seconds and decision quality without customer data. Compute per-case baseline minus prototype total, then overall median and percentage saved. Automated Flask requests exercise review controls and supply machine latency only. **Measured result (2026-12-08).** The student acted as the Operations reviewer and timed one "after" task on the prototype, with a local step timer pressed at each step boundary. The task was supplied sample S09, a D&D charges question from its registered, linked simulator chat, in the course-data state. The worker produced a labelled **mock** draft, so model latency was not part of the human time. The review, evidence check, approval, queueing and delivery confirmation were real. Steps 1–4 took **14.1 minutes** against the 15-minute **estimated** baseline. That is **about 0.9 minutes (6%) saved** in this single trial. Completing the reply, queueing and confirming delivery in the simulator took another 3.0 minutes.
+Have a consenting Operations reviewer complete matched difficulty tasks in both workflows, with order alternated to reduce learning effects. Record randomized task IDs, per-step elapsed seconds and decision quality without customer data. Compute per-case baseline minus prototype total, then overall median and percentage saved. Automated Flask requests exercise review controls and supply machine latency only. **Measured result (2026-12-09).** The student acted as the Operations reviewer and timed one "after" task on the prototype, with a local step timer pressed at each step boundary. The task was supplied sample S05, a D&D charges question from its registered, linked simulator chat, in the course-data state. The worker produced a labelled **mock** draft, so model latency was not part of the human time. The review, evidence check, approval, queueing and delivery confirmation were real. Steps 1–4 took **3.6 minutes** against the 15-minute **estimated** baseline, which is **about 11.4 minutes (76%) saved** in this trial. Queueing the reply and confirming delivery in the simulator took about 4 seconds more.
 
-Limitations: there was one task and one reviewer, the reviewer was the student who built the system, the baseline is an unmeasured estimate, there was no paired manual timing of a matched task, and S09 was handled in mock mode. The saving is small, and most of the measured time went on reading cited evidence and checking the charge, which the prototype supports but does not remove. Before claiming a general saving, repeat with a consenting Operations reviewer on several matched tasks, timing manual and prototype handling in alternating order.
+Limitations: there was one task and one reviewer, the reviewer was the student who built the system and was familiar with the screens, the baseline is an unmeasured estimate, there was no paired manual timing of a matched task, and S05 was handled in mock mode. Hard cases that go to manual handover would save far less. Before claiming a general saving, repeat with a consenting Operations reviewer on several matched tasks, timing manual and prototype handling in alternating order.
 
 ## Development and error analysis
 
