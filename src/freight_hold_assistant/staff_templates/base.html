@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% block title %}Freight Desk{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='staff.css') }}">
+  <script src="{{ url_for('static', filename='staff.js') }}" defer></script>
+</head>
+<body class="{{ 'signed-in' if staff else 'signed-out' }}">
+{% if staff %}
+<a class="skip" href="#content">Skip to content</a>
+<aside class="sidebar" aria-label="Workspace">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Freight Desk</span></a>
+  <nav aria-label="Main navigation">
+    {% if staff.role == 'admin' %}
+      <a href="{{ url_for('admin_panel', view='users') }}" {% if request.endpoint == 'admin_panel' and request.args.get('view', 'users') == 'users' %}aria-current="page"{% endif %}>Staff accounts</a>
+      <a href="{{ url_for('admin_panel', view='links') }}" {% if request.args.get('view') == 'links' %}aria-current="page"{% endif %}>Chat links</a>
+      <a href="{{ url_for('admin_panel', view='procedures') }}" {% if request.args.get('view') == 'procedures' %}aria-current="page"{% endif %}>Procedures</a>
+    {% else %}
+      <a href="{{ url_for('tickets') }}" {% if request.endpoint in ['tickets','ticket_detail','evidence'] %}aria-current="page"{% endif %}>Ticket queue <span class="nav-count" data-count="pending">{{ counts.pending if counts is defined else '—' }}</span></a>
+      {% if staff.role == 'supervisor' %}<a href="{{ url_for('audit_view') }}" {% if request.endpoint == 'audit_view' %}aria-current="page"{% endif %}>Audit activity</a>{% endif %}
+    {% endif %}
+    <a href="{{ url_for('assistant_page') }}" {% if request.endpoint == 'assistant_page' %}aria-current="page"{% endif %}>Staff assistant</a>
+  </nav>
+  <div class="account"><span class="avatar" aria-hidden="true">{{ staff.username[0]|upper }}</span><div><strong>{{ staff.username }}</strong><small>{{ staff.role|title }}</small></div>
+    <form method="post" action="{{ url_for('sign_out') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="sign-out">Sign out</button></form>
+  </div>
+</aside>
+{% endif %}
+<main id="content" class="workspace">
+  {% for item in get_flashed_messages() %}<div class="toast" role="status">{{ item }}</div>{% endfor %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>

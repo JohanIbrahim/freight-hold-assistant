@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Freight Desk{% endblock %}
+{% block body %}
+<section class="login">
+  <div class="brand login-brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Freight Desk</span></div>
+  <h1>Staff sign-in</h1>
+  {% if error %}<p class="attention" role="alert">{{ error }}</p>{% endif %}
+  <form class="stack" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Username<input name="username" required autocomplete="username" maxlength="40" autofocus></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password" maxlength="128"></label>
+    <button class="button primary">Sign in</button>
+  </form>
+</section>
+{% endblock %}

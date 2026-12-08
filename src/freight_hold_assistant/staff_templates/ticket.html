@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% macro form_post(action, label, tone="secondary") %}
+<form method="post" action="{{ url_for('ticket_action', ticket_id=ticket.id, action=action) }}">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="revision" value="{{ ticket.revision }}">
+  <button class="button {{ tone }}">{{ label }}</button>
+</form>
+{% endmacro %}
+{% block title %}{{ ticket.id }} · Freight Desk{% endblock %}
+{% block body %}
+<a class="back" href="{{ url_for('tickets') }}">← Ticket queue</a>
+<header class="page-head"><div><h1>{{ ticket.id }}</h1><p>{{ ticket.summary|capitalize }} · {{ stamp(ticket.created) }}</p></div>
+<span class="status {{ ticket.status }}">{{ statuses[ticket.status] }}</span></header>
+{% if ticket.reason %}<div class="attention"><strong>{{ 'Manual handover' if ticket.status == 'manual' else statuses[ticket.status] }}</strong><p>{{ reasons.get(ticket.reason, ticket.reason|replace('_', ' ')|capitalize) }}</p></div>{% endif %}
+<div class="detail-grid">
+<div class="stack">
+  <section class="panel block"><h2>Customer request</h2>
+  {% if message %}<p class="reply-text">{{ message }}</p>{% else %}<p class="muted">Shipment details are unavailable for this request.</p>{% endif %}</section>
+  <section class="panel block"><header class="section-head"><h2>Customer reply</h2>{% if ticket.draft_mock %}<span class="mock-label">Mock draft</span>{% endif %}</header>
+  {% if reply %}<div class="reply-text">{{ reply }}</div><p class="muted">Revision {{ ticket.revision }}{% if ticket.approved_at %} · Approved by {{ approver }} on {{ stamp(ticket.approved_at) }}{% endif %}</p>
+  {% else %}<p class="muted">There is no reply awaiting review.</p>{% endif %}
+  {% if ticket.status not in ['new','processing','sending','sent','uncertain','expired'] %}
+    {% if staff.role == 'operations' and owned %}
+    <form class="stack edit-form" method="post" action="{{ url_for('ticket_action', ticket_id=ticket.id, action='edit') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="revision" value="{{ ticket.revision }}">
+      <label>{{ 'Edit reply' if reply else 'Write a reply' }}<textarea name="reply" rows="5" maxlength="2500" required>{{ reply }}</textarea></label>
+      <div><button class="button secondary">Save for approval</button></div>
+    </form>
+    {% endif %}
+    <div class="actions">
+    {% if staff.role == 'operations' and not owned and reply != generic_reply %}{{ form_post('generic','Prepare account-handler reply') }}{% endif %}
+    {% if reply and ticket.status == 'pending_review' %}{{ form_post('approve','Approve this revision','primary') }}{% endif %}
+    {% if staff.role == 'operations' and reply and ticket.status == 'approved' %}{{ form_post('reply','Queue approved reply','primary') }}{% endif %}
+    {% if staff.role == 'operations' and reply and ticket.status in ['pending_review','approved','queued'] %}{{ form_post('reject','Reject reply','danger') }}{% endif %}
+    </div>
+  {% endif %}
+  </section>
+  {% if owned and sources %}
+  <section class="panel block"><h2>Shipment evidence</h2><ul class="source-list">
+    {% for source in sources %}<li><a href="{{ url_for('evidence', ticket_id=ticket.id, ref=source.id) }}">{{ source.kind|replace('_',' ')|capitalize }}{% if source.page %} · Page {{ source.page }}{% endif %}</a><small>{{ 'Cited in draft' if source.id in ticket.cites else source.id[:9] }}</small></li>{% endfor %}
+  </ul></section>{% endif %}
+</div>
+<aside class="stack">
+  <section class="panel block"><h2>Assignment</h2><p>{{ reviewer or 'Unassigned' }}</p>
+    {% if staff.role == 'supervisor' and ticket.status not in ['sent','uncertain','new','processing','sending','expired'] %}
+    <form class="stack" method="post" action="{{ url_for('ticket_action', ticket_id=ticket.id, action='reassign') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="revision" value="{{ ticket.revision }}">
+      <label>Operations reviewer<select name="reviewer" required><option value="">Choose reviewer</option>{% for user in reviewers %}<option value="{{ user.id }}" {% if user.id == ticket.reviewer %}selected{% endif %}>{{ user.username }}</option>{% endfor %}</select></label>
+      <button class="button secondary">Reassign</button>
+    </form>{% endif %}
+  </section>
+  <section class="panel block"><h2>Activity</h2>
+  {% if history %}<ol class="timeline">{% for item in history %}<li><strong>{{ item.event|replace('_', ' ')|capitalize }}</strong><span>{{ item.username or 'Worker' }} · {{ stamp(item.happened) }}</span>{% if item.revision %}<small>Revision {{ item.revision }}</small>{% endif %}</li>{% endfor %}</ol>
+  {% else %}<p class="muted">No activity recorded.</p>{% endif %}</section>
+  {% if versions %}<section class="panel block"><h2>Reply revisions</h2>
+  {% for version in versions %}<details><summary>Revision {{ version.revision }} · {{ version.username or 'Draft worker' }}</summary>
+    <p class="muted">{{ stamp(version.edited) }}</p>{% if version.text %}<p class="reply-text">{{ version.text }}</p>{% endif %}</details>{% endfor %}</section>{% endif %}
+</aside>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Staff assistant · Freight Desk{% endblock %}
+{% block body %}
+<header class="page-head"><div><h1>Staff assistant</h1><p>Look up procedures{% if staff.role != 'admin' %}, closed cases and tickets within your role{% endif %}.</p></div></header>
+<section class="panel block"><form class="stack" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Search scope<select name="mode">
+    {% if staff.role != 'admin' %}<option value="all" {% if mode == 'all' %}selected{% endif %}>Procedures and closed cases</option>{% endif %}
+    <option value="procedure" {% if mode == 'procedure' %}selected{% endif %}>Current procedures</option>
+    {% if staff.role != 'admin' %}<option value="case" {% if mode == 'case' %}selected{% endif %}>Closed cases</option><option value="tickets" {% if mode == 'tickets' %}selected{% endif %}>Ticket status and assignments</option>{% endif %}
+  </select></label>
+  <label>Question<textarea name="question" rows="3" maxlength="1200" placeholder="Which procedure applies to an import permit delay?" required></textarea></label>
+  <div><button class="button primary">Ask assistant</button></div>
+</form></section>
+{% if answer %}
+<section class="panel block assistant-answer" aria-live="polite">
+  <header class="section-head"><h2>Result</h2>{% if answer.mock %}<span class="mock-label">Mock selection</span>{% endif %}</header>
+  {% if answer.notice %}<p>{{ answer.notice }}</p>{% endif %}
+  {% if answer.message %}<p>{{ answer.message|capitalize }}.</p>{% elif answer.status == 'manual_handover' %}<p>A verified answer is unavailable for this question.</p>{% endif %}
+  {% if answer.ticket %}<p><a href="{{ url_for('ticket_detail', ticket_id=answer.ticket.id) }}">{{ answer.ticket.id }}</a> · {{ answer.ticket.status }} · {{ answer.ticket.assigned }}</p>{% endif %}
+  {% if answer.counts %}<p>{{ answer.counts.pending }} need approval · {{ answer.counts.overdue }} overdue · {{ answer.counts.manual }} require manual handover</p>{% endif %}
+  {% if answer.tickets %}<ul class="source-list">{% for ticket in answer.tickets %}<li><a href="{{ url_for('ticket_detail', ticket_id=ticket.id) }}">{{ ticket.id }}</a><span>{{ statuses[ticket.status] }} · {{ ticket.username or 'Unassigned' }}</span></li>{% endfor %}</ul>{% endif %}
+  {% for claim in answer.claims or [] %}<article class="claim">
+    {% if claim.historical_only %}<span class="status approved">Historical case</span>{% endif %}<p>{{ claim.text }}</p>
+    <a href="{{ claim.citation.link }}" target="_blank" rel="noopener">{{ claim.citation.document }} · {{ claim.citation.version }} · §{{ claim.citation.section }} · p. {{ claim.citation.page }}</a>
+    {% for review in claim.quality_review or [] %}<small class="quality"><a href="{{ review.citation.link }}" target="_blank" rel="noopener">{{ review.flag|replace('_',' ')|capitalize }} · p. {{ review.citation.page }}</a></small>{% endfor %}
+  </article>{% endfor %}
+</section>
+{% endif %}
+{% endblock %}

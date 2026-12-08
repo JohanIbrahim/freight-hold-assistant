@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Audit activity · Freight Desk{% endblock %}
+{% block body %}
+<header class="page-head"><div><h1>Audit activity</h1><p>Staff actions, reply revisions, and delivery outcomes.</p></div></header>
+<section class="panel table-wrap"><table><thead><tr><th>Time</th><th>Event</th><th>Ticket</th><th>Actor</th><th>Revision</th></tr></thead><tbody>
+{% for event in events %}<tr><td>{{ stamp(event.happened) }}</td><td>{{ event.event|replace('_',' ')|capitalize }}</td><td>{% if event.ticket %}<a href="{{ url_for('ticket_detail', ticket_id=event.ticket) }}">{{ event.ticket }}</a>{% else %}—{% endif %}</td><td>{{ event.username or 'Worker' }}</td><td>{{ event.revision or '—' }}</td></tr>{% else %}<tr><td colspan="5">No audit activity.</td></tr>{% endfor %}
+</tbody></table></section>
+{% if page > 1 or has_next %}<nav class="pagination" aria-label="Audit pages">
+  {% if page > 1 %}<a href="{{ url_for('audit_view', page=page-1) }}">Previous page</a>{% endif %}
+  <span>Page {{ page }}</span>
+  {% if has_next %}<a href="{{ url_for('audit_view', page=page+1) }}">Next page</a>{% endif %}
+</nav>{% endif %}
+{% endblock %}

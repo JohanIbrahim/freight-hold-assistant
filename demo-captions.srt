@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:06,500
+Freight Hold Assistant for Port Klang operations
+
+2
+00:00:06,500 --> 00:00:13,000
+Staff check the evidence and control every reply.
+
+3
+00:00:13,000 --> 00:00:24,500
+I type a question in the Telegram simulator.
+
+4
+00:00:24,500 --> 00:00:37,000
+The linked chat needs a verified customer match.
+
+5
+00:00:37,000 --> 00:00:50,000
+The draft points to pending permit approval.
+
+6
+00:00:50,000 --> 00:01:05,000
+I check the cited evidence and the reply.
+
+7
+00:01:05,000 --> 00:01:15,500
+Approval applies to this exact revision.
+
+8
+00:01:15,500 --> 00:01:25,000
+The worker sends the approved reply.
+
+9
+00:01:25,000 --> 00:01:34,000
+One reminder goes to the reviewer and supervisor.
+
+10
+00:01:34,000 --> 00:01:43,000
+The email has a ticket link and no customer data.
+
+11
+00:01:43,000 --> 00:01:54,000
+I ask the staff assistant about an unlinked sender.
+
+12
+00:01:54,000 --> 00:02:04,000
+It cites the current procedure, section and page.
+
+13
+00:02:04,000 --> 00:02:13,000
+Sensitive input is removed before model calls.
+
+14
+00:02:13,000 --> 00:02:22,000
+The local model sees an intent and selected facts.
+
+15
+00:02:22,000 --> 00:02:33,000
+The second shipment has no supported cause.
+
+16
+00:02:33,000 --> 00:02:43,000
+The request goes to manual review with no draft.

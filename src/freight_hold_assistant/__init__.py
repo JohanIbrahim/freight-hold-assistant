@@ -1,0 +1,1 @@
+"""Local freight hold assistant."""

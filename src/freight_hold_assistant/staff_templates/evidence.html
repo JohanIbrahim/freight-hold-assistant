@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Shipment evidence · Freight Desk{% endblock %}
+{% block body %}
+<a class="back" href="{{ url_for('ticket_detail', ticket_id=ticket.id) }}">← {{ ticket.id }}</a>
+<header class="page-head"><div><h1>Shipment evidence</h1><p>{{ kind|replace('_',' ')|capitalize }}</p></div></header>
+<section class="panel block">
+{% set provenance=item.get('provenance', {}) %}
+{% if provenance %}<dl class="facts"><dt>Source area</dt><dd>{{ provenance.area }}</dd><dt>File reference</dt><dd>{{ provenance.file[:14] }}</dd>{% if provenance.row %}<dt>Row</dt><dd>{{ provenance.row }}</dd>{% endif %}{% if provenance.page %}<dt>Page</dt><dd>{{ provenance.page }}</dd>{% endif %}</dl>{% endif %}
+<h2>Recorded evidence</h2>
+<dl class="facts">{% for key, value in fields.items() %}<dt>{{ key|replace('_',' ')|capitalize }}</dt><dd>{% if value is iterable and value is not string %}<pre>{{ value|tojson(indent=2) }}</pre>{% else %}{{ value }}{% endif %}</dd>{% endfor %}</dl>
+</section>
+{% endblock %}

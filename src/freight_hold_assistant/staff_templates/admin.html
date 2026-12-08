@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Administration · Freight Desk{% endblock %}
+{% block body %}
+<header class="page-head"><div>
+{% if tab == 'links' %}<h1>Chat links</h1><p>Verify which customer owns each private Telegram chat.</p>
+{% elif tab == 'procedures' %}<h1>Procedures</h1><p>Manage availability of current registered editions.</p>
+{% else %}<h1>Staff accounts</h1><p>Create accounts and manage access by role.</p>{% endif %}
+</div></header>
+{% if tab == 'links' %}
+<section class="panel block"><h2>Link a chat</h2><form class="form-grid" method="post" action="{{ url_for('change_link') }}">
+<input type="hidden" name="csrf" value="{{ csrf }}"><label>Private Telegram chat ID<input name="chat" inputmode="numeric" maxlength="16" required></label>
+<label>Customer party<select name="party" required><option value="">Select a customer</option>{% for party in parties if party.label %}<option value="{{ party.token }}">{{ party.label }}</option>{% endfor %}</select></label><button class="button primary">Verify chat link</button>
+</form></section>
+<section class="panel block"><h2>Linked chats</h2>{% if links %}<ul class="source-list">{% for link in links %}<li><div><strong>{{ link.masked }}</strong><small>{{ link.party_label or 'Revoked or expired' }}</small></div>{% if link.party %}<form method="post" action="{{ url_for('revoke_link', key=link.chat) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button danger">Revoke</button></form>{% endif %}</li>{% endfor %}</ul>{% else %}<p class="muted">No chat links have been verified.</p>{% endif %}</section>
+{% elif tab == 'procedures' %}
+<section class="panel block"><header class="section-head"><h2>Current register</h2><form method="post" action="{{ url_for('procedures_action') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="refresh"><button class="button primary">Refresh index</button></form></header>
+{% if refresh %}<p class="muted">Refresh status: {{ refresh|capitalize }}</p>{% endif %}
+{% if procedures %}<ul class="source-list">{% for doc in procedures %}<li><div><strong>{{ doc.code }}</strong><small>Version {{ doc.version }} · {{ 'Suspended' if doc.code in suspended else 'Current' }}</small></div>
+<form method="post" action="{{ url_for('procedures_action') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="code" value="{{ doc.code }}"><button class="button secondary" name="action" value="{{ 'restore' if doc.code in suspended else 'suspend' }}">{{ 'Restore' if doc.code in suspended else 'Suspend' }}</button></form></li>{% endfor %}</ul>{% else %}<p class="muted">No current register is available.</p>{% endif %}
+</section>
+{% else %}
+<section class="panel block"><h2>Create staff account</h2><form class="form-grid" method="post" action="{{ url_for('create_user') }}">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Username<input name="username" required minlength="3" maxlength="40"></label><label>Email<input name="email" type="email" required></label>
+<label>Role<select name="role">{% for role in roles %}<option value="{{ role }}">{{ role|title }}</option>{% endfor %}</select></label>
+<label>Initial password<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+<button class="button primary">Create account</button>
+</form></section>
+<section class="panel block"><h2>Existing accounts</h2>
+{% for user in users %}<details><summary>{{ user.username }} · {{ user.role|title }}{% if not user.active %} · Disabled{% endif %}</summary>
+<form class="form-grid" method="post" action="{{ url_for('change_user', user_id=user.id) }}">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Email<input name="email" type="email" value="{{ user.email }}" required></label>
+<label>Role<select name="role">{% for role in roles %}<option value="{{ role }}" {% if user.role == role %}selected{% endif %}>{{ role|title }}</option>{% endfor %}</select></label>
+<label>New password<input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password"></label>
+<label class="checkbox"><input type="checkbox" name="active" value="1" {% if user.active %}checked{% endif %}> Active</label>
+<button class="button secondary">Save account</button>
+</form></details>{% endfor %}</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Ticket queue · Freight Desk{% endblock %}
+{% block body %}
+<header class="page-head"><div><h1>Ticket queue</h1><p>{{ 'All customer tickets' if staff.role == 'supervisor' else 'Customer tickets assigned to you' }}</p></div><a class="button secondary" href="{{ url_for('assistant_page') }}">Ask staff assistant</a></header>
+<div class="metrics" aria-label="Ticket counts">
+  <a class="metric" href="{{ url_for('tickets', view='pending_review') }}"><span>Needs approval</span><strong data-count="pending">{{ counts.pending }}</strong></a>
+  <a class="metric overdue" href="{{ url_for('tickets', view='overdue') }}"><span>Overdue reviews</span><strong data-count="overdue">{{ counts.overdue }}</strong></a>
+  <a class="metric" href="{{ url_for('tickets', view='manual') }}"><span>Manual handover</span><strong data-count="manual">{{ counts.manual }}</strong></a>
+</div>
+<section class="panel" aria-label="Ticket list">
+  <div class="tabs" aria-label="Filter tickets">
+    {% for key, label in [('all','All tickets'),('pending_review','Needs approval'),('overdue','Overdue'),('manual','Manual handover'),('queued','Queued'),('sent','Sent')] %}
+    <a href="{{ url_for('tickets', view=key) }}" {% if selected == key %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </div>
+  {% if listing %}<div class="table-wrap"><table class="tickets-table">
+    <thead><tr><th scope="col">Ticket</th><th scope="col">Request</th><th scope="col">Status</th><th scope="col">Reviewer</th><th scope="col">Received</th></tr></thead>
+    <tbody>{% for ticket in listing %}<tr>
+      <td><a class="ticket-link" href="{{ url_for('ticket_detail', ticket_id=ticket.id) }}">{{ ticket.id }}</a></td>
+      <td><span class="request-text">{{ ticket.summary|capitalize }}</span>{% if ticket.draft_mock %}<small class="mock-label">Mock draft</small>{% endif %}</td>
+      <td><span class="status {{ ticket.status }}">{{ statuses[ticket.status] }}</span>{% if ticket.status == 'pending_review' and ticket.review_since and ticket.review_since < cutoff %}<span class="overdue-label">Overdue</span>{% endif %}</td>
+      <td>{{ ticket.username or 'Unassigned' }}</td><td class="date-cell">{{ stamp(ticket.created) }}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>{% else %}<div class="empty"><h2>No matching tickets</h2><p>Tickets appear here when they match this view.</p></div>{% endif %}
+  {% if page > 1 or has_next %}<nav class="pagination" aria-label="Ticket pages">
+  {% if page > 1 %}<a href="{{ url_for('tickets', view=selected, page=page-1) }}">Previous page</a>{% endif %}
+  <span>Page {{ page }}</span>
+  {% if has_next %}<a href="{{ url_for('tickets', view=selected, page=page+1) }}">Next page</a>{% endif %}</nav>{% endif %}
+</section>
+{% endblock %}
