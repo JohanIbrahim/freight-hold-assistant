@@ -45,7 +45,7 @@ The live local run measured model and embedding tokens and latency. Provider usa
 
 ## Demo video
 
-https://github.com/user-attachments/assets/6dcc83ff-02d2-48f4-b390-a471f5b95f87
+https://github.com/user-attachments/assets/f0dfeafe-65e8-4aad-ac0b-bb6986731a33
 
 The 2:02 recording uses the fictional demo shipments and the local Telegram simulator, with burned-in captions and no narration. Customer drafts are labelled mock drafts, and Operations approves each reply by hand. The staff assistant answer comes from the live local model. Unrelated simulator chats were hidden on screen for privacy. Signed-out playback check pending. The caption plan is in [demo-captions.srt](demo-captions.srt), and the script in [DEMO.md](docs/DEMO.md).
 
