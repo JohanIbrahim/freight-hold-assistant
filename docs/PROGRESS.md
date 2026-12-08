@@ -1,8 +1,9 @@
 # Progress
 
-## 2026-12-08 · Stage 8 · Release preparation (not published)
+## 2026-12-08 · Stage 8 · Release and publication
 
-- **Changed.** Entered the student's name in README, `name_capstone2.txt` and LICENSE, and the intended repository URL `https://github.com/JohanIbrahim/freight-hold-assistant`. Added a README line crediting Claude Code's assistance.
+- **Changed.** Entered the student's name in README, `name_capstone2.txt` and LICENSE, and the intended repository URL `https://github.com/JohanIbrahim/freight-hold-assistant`. At the student's request, removed the README sentences crediting AI coding assistants and the co-author lines from commit messages. History was rewritten and force-pushed before any other use of the repository.
+- **Published by the student.** Commit `e9b7485` was pushed to the public repository `JohanIbrahim/freight-hold-assistant`. `git ls-remote` confirmed `main` at that commit. The student uploaded the reviewed MP4 as a GitHub attachment without posting an issue. Its link was placed under Demo video in README, and the video stays outside Git. Signed-out playback, clean-clone setup and human timings remain pending.
 - **Checked.** `git init` and `git add .` in the working project staged 68 files. `.env`, `.venv`, `instance` and `__pycache__` were ignored, and the reviewed masked run log was included. `scripts/check_release.py` reported 0 path flags and 0 content flags, and `git diff --cached --check` passed. No commit, remote, push, video upload or public check has been done.
 
 ## 2026-12-08 · Stage 7 · Windows simulator rehearsal

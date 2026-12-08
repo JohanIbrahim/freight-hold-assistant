@@ -45,10 +45,12 @@ The live local run measured model and embedding tokens and latency. Provider usa
 
 ## Demo video
 
-Recording and signed-out playback check pending. The planned cut is 2:43 with typed inputs and [subtitles](demo-captions.srt). [Recording script and publishing instructions](docs/DEMO.md)
+https://github.com/user-attachments/assets/6dcc83ff-02d2-48f4-b390-a471f5b95f87
+
+The 2:02 recording uses the fictional demo shipments and the local Telegram simulator, with burned-in captions and no narration. Customer drafts are labelled mock drafts, and Operations approves each reply by hand. The staff assistant answer comes from the live local model. Unrelated simulator chats were hidden on screen for privacy. Signed-out playback check pending. The caption plan is in [demo-captions.srt](demo-captions.srt), and the script in [DEMO.md](docs/DEMO.md).
 
 ## Submission
 
 [Requirements and audit](docs/REQUIREMENTS.md) · [Publishing and remaining checks](docs/PUBLISHING.md) · [Progress](docs/PROGRESS.md)
 
-Codex helped implement and review the prototype, write tests and prepare documentation. Claude Code helped with the Windows run-through, simulator and real-bot rehearsal, documentation updates and the scripted demo recording. Project data was processed locally under the repository privacy rules. Original project code and documentation use [MIT](LICENSE). Supplied course materials and third-party models retain their respective terms.
+Project data was processed locally under the repository privacy rules. Original project code and documentation use [MIT](LICENSE). Supplied course materials and third-party models retain their respective terms.
