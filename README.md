@@ -41,7 +41,7 @@ Retrieval uses local multilingual E5 plus a plain keyword baseline. Current proc
 
 All 24 development and regression tests passed. The frozen holdout scored cause and evidence 3/4 each, D&D 6/6, citations 4/4 and draft decisions 3/4. Semantic retrieval hit 3/6 answerable prompts in the top three versus 1/6 for keyword search. Both abstained on the two unrelated prompts. The small seeded privacy scan found zero matches across the checked surfaces.
 
-The live local run measured model and embedding tokens and latency. Provider usage fees were RM0 in the local configuration. Human review, minutes saved and all-in deployment costs are pending. A plain negation was missed and one supported export was handed over. Treat missing evidence, doubtful OCR, unclear ownership and unresolved delivery as review cases. [Results, costs and before/after timing plan](docs/EVALUATION.md) · [Masked run log](logs/masked-run.log)
+The live local run measured model and embedding tokens and latency. Provider usage fees were RM0 in the local configuration. Time saved was measured once on the prototype. A D&D charges ticket (S09, mock draft, student as reviewer) took 14.1 minutes for identification, evidence, calculation check and review, against a 15-minute estimated manual baseline: about 0.9 minutes (6%) saved in a single trial. The baseline is an estimate, and a paired multi-reviewer timing is still pending. All-in deployment costs are pending. A plain negation was missed and one supported export was handed over. Treat missing evidence, doubtful OCR, unclear ownership and unresolved delivery as review cases. [Results, costs and before/after timing plan](docs/EVALUATION.md) · [Masked run log](logs/masked-run.log)
 
 ## Demo video
 
