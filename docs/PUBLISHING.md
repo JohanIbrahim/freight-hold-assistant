@@ -4,7 +4,7 @@ These steps are for the student when ready. The working folder was prepared loca
 
 ## Local review
 
-1. Confirm the student name and replace both placeholders in `name_capstone2.txt`. Update the README author line. Review every staged source, note, prompt, caption and the masked run log. Only original code, notes, prompts, clearly fictional fixtures and the reviewed aggregate log are in scope for MIT.
+1. Confirm the student name in the README author line. Prepare the hand-in file `<your_name>_capstone2.txt` outside the repository, with `Name:` and `Capstone 2 repository:` lines. Review every staged source, note, prompt, caption and the masked run log. Only original code, notes, prompts, clearly fictional fixtures and the reviewed aggregate log are in scope for MIT.
 2. Keep source exports, supplied company files, the old system image, screenshots of protected information, tokens, databases, OCR artifacts and private model traces outside the repository. Keep the video outside Git. GitHub's video attachment supplies the playback link. Scan its frames and audio manually.
 3. From Command Prompt in the intended repository, initialize Git once, then stage and inspect.
 

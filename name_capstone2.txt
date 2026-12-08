@@ -1,2 +1,0 @@
-Student name: Johan Ibrahim Bin Ahmad Abdullah
-Public GitHub repository: https://github.com/JohanIbrahim/freight-hold-assistant
